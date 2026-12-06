@@ -225,7 +225,7 @@ plt.figure(figsize=(9, 6))
 plt.barh(importance_df["feature"], importance_df["importance"])
 plt.title("Top 10 Features by importance - 2026 JP Poll")
 plt.xlabel("Average effect on jp_score")
-plt.savefig(pwd / "images" / "feature_importance.png", dpi=200)
+plt.savefig(pwd / "images" / "feature_importance.png", dpi=200, bbox_inches="tight")
 plt.show()
 ```
 
