@@ -75,3 +75,4 @@ plt.xlabel("Average effect on jp_score")
 plt.savefig(pwd / "images" / "feature_importance.png", dpi=200)
 plt.show()
 ```
+![](images/feature_importance.png)

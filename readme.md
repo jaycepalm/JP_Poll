@@ -230,3 +230,5 @@ plt.show()
 ```
 
 ![](readme_files/figure-commonmark/cell-6-output-1.png)
+
+![](images/feature_importance.png)
