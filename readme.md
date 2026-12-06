@@ -41,7 +41,7 @@ weekly team data with CFP rankings, trains the XGBoost model and saves
 the projected top 12 and feature importance scores to `data/output`. I
 used 200 trees during development to keep training fast while I tested
 changes to the code. For the final version, I manually increased that
-setting to 10,000 trees.
+setting to 20,000 trees.
 
 For the final forecast, I created a new column which assined a rank to
 each team sorted by their jp_score. To build the projected playoff
