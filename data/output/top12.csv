@@ -1,13 +1,13 @@
 team,predicted_rank,cfp_rank,jp_score,wins,losses,year,conference
-Georgia,1.0,1.0,2.032595,11,1,2026,SEC
-Utah,2.0,2.0,1.9228457,12,0,2026,Big 12
-Texas,3.0,3.0,1.7736273,10,2,2026,SEC
-Notre Dame,4.0,4.0,1.6751032,11,1,2026,FBS Independents
-Tennessee,5.0,5.0,1.5157826,10,2,2026,SEC
-Miami,6.0,6.0,1.4862225,11,1,2026,ACC
-Texas Tech,7.0,9.0,1.2638179,11,1,2026,Big 12
-Iowa,8.0,10.0,1.1979862,10,2,2026,Big Ten
-Wake Forest,9.0,7.0,1.1770371,11,1,2026,ACC
-Indiana,10.0,11.0,1.0127815,10,2,2026,Big Ten
-Alabama,11.0,13.0,0.9343718,9,3,2026,SEC
-Boise State,12.0,,-0.5591827,10,2,2026,Pac-12
+Georgia,1.0,,24.513256,12,1,2026,SEC
+Utah,2.0,,22.840425,13,0,2026,Big 12
+Notre Dame,3.0,,16.71964,11,1,2026,FBS Independents
+Texas,4.0,,16.651316,10,3,2026,SEC
+Tennessee,5.0,,14.612869,10,2,2026,SEC
+Wake Forest,6.0,,12.349674,12,1,2026,ACC
+Miami,7.0,,11.853677,11,2,2026,ACC
+BYU,8.0,,10.234527,10,2,2026,Big 12
+Texas Tech,9.0,,7.504094,11,2,2026,Big 12
+Iowa,10.0,,7.481928,10,2,2026,Big Ten
+Indiana,11.0,,6.010769,10,2,2026,Big Ten
+Boise State,12.0,,-11.043202,11,2,2026,Pac-12

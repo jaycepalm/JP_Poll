@@ -55,15 +55,14 @@ conference_data.head()
 
 ## Results
 ### JP Poll Top 12
-Write a quick paragraph on the results aka what the playoffs should look like
+Georgia and Utah lead the projected field, and Notre Dame moves up to No. 3 after Texas's loss, narrowly edging the Longhorns. Wake Forest (12–1) passes Miami (11–2) after a close win, and Indiana secures the playoff bid after some mid season doubt. Boise State is the long-run favorite for the Group of Six bid, which places them at No. 12 even though its jp_score is far below the rest of the field. No, UTSA and New Mexico weren't cheated out of the G6 bid. Both had weaker strength of wins, a variable highly valued by the CFP committee.
 ```{python}
 top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
 
 ```
 
 ### Most Important Features
-Write a quick explination of what the board actually cares about.
-
+The model relies most on a team's resume: strength of record is the top variable, and losses, wins and win percentage fill out the top four. Scoring margin and Elo come next, and efficiency stats like passing EPA and success rate play a smaller supporting role. In short, the committee's rankings, as the model learned them, are driven mainly by record and schedule.
 ```{python}
 importance_df = pd.read_csv(pwd / "data" / "output" / "feature_importance.csv")
 importance_df = importance_df.head(10)

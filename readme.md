@@ -80,62 +80,62 @@ weekly.info()
 ```
 
     <class 'pandas.DataFrame'>
-    RangeIndex: 6113 entries, 0 to 6112
+    RangeIndex: 6251 entries, 0 to 6250
     Data columns (total 52 columns):
      #   Column                    Non-Null Count  Dtype  
     ---  ------                    --------------  -----  
-     0   year                      6113 non-null   int64  
-     1   week                      6113 non-null   int64  
-     2   team                      6113 non-null   str    
-     3   games_this_week           6113 non-null   int64  
-     4   games_played              6113 non-null   int64  
-     5   wins                      6113 non-null   int64  
-     6   losses                    6113 non-null   int64  
-     7   win_pct                   6113 non-null   float64
-     8   sos                       6113 non-null   float64
-     9   sos_games                 6113 non-null   int64  
-     10  sos_wins                  5835 non-null   float64
-     11  quality_wins              6113 non-null   int64  
-     12  avg_margin                6113 non-null   float64
-     13  avg_capped_margin         6113 non-null   float64
-     14  last5_win_pct             6113 non-null   float64
-     15  elo                       6113 non-null   float64
-     16  off_epa_per_play          6113 non-null   float64
-     17  off_pass_epa              6113 non-null   float64
-     18  off_rush_epa              6113 non-null   float64
-     19  off_success_rate          6113 non-null   float64
-     20  off_yards_per_play        6113 non-null   float64
-     21  off_explosive_rate        6113 non-null   float64
-     22  off_stuff_rate            6113 non-null   float64
-     23  off_sack_rate             6113 non-null   float64
-     24  off_third_down_success    6113 non-null   float64
-     25  off_pts_per_opp           6110 non-null   float64
-     26  off_plays_per_game        6113 non-null   float64
-     27  off_giveaways_per_game    6113 non-null   float64
-     28  off_pbp_games             6113 non-null   int64  
-     29  def_epa_per_play          6113 non-null   float64
-     30  def_pass_epa              6113 non-null   float64
-     31  def_rush_epa              6113 non-null   float64
-     32  def_success_rate          6113 non-null   float64
-     33  def_yards_per_play        6113 non-null   float64
-     34  def_explosive_rate        6113 non-null   float64
-     35  def_stuff_rate            6113 non-null   float64
-     36  def_sack_rate             6113 non-null   float64
-     37  def_third_down_success    6113 non-null   float64
-     38  def_pts_per_opp           6105 non-null   float64
-     39  def_plays_per_game        6113 non-null   float64
-     40  def_takeaways_per_game    6113 non-null   float64
-     41  def_pbp_games             6113 non-null   int64  
-     42  net_epa_per_play          6113 non-null   float64
-     43  net_success_rate          6113 non-null   float64
-     44  turnover_margin_per_game  6113 non-null   float64
-     45  off_epa_per_play_pctile   6113 non-null   float64
-     46  off_pass_epa_pctile       6113 non-null   float64
-     47  off_rush_epa_pctile       6113 non-null   float64
-     48  def_epa_per_play_pctile   6113 non-null   float64
-     49  def_pass_epa_pctile       6113 non-null   float64
-     50  def_rush_epa_pctile       6113 non-null   float64
-     51  net_epa_per_play_pctile   6113 non-null   float64
+     0   year                      6251 non-null   int64  
+     1   week                      6251 non-null   int64  
+     2   team                      6251 non-null   str    
+     3   games_this_week           6251 non-null   int64  
+     4   games_played              6251 non-null   int64  
+     5   wins                      6251 non-null   int64  
+     6   losses                    6251 non-null   int64  
+     7   win_pct                   6251 non-null   float64
+     8   sos                       6251 non-null   float64
+     9   sos_games                 6251 non-null   int64  
+     10  sos_wins                  5973 non-null   float64
+     11  quality_wins              6251 non-null   int64  
+     12  avg_margin                6251 non-null   float64
+     13  avg_capped_margin         6251 non-null   float64
+     14  last5_win_pct             6251 non-null   float64
+     15  elo                       6251 non-null   float64
+     16  off_epa_per_play          6251 non-null   float64
+     17  off_pass_epa              6251 non-null   float64
+     18  off_rush_epa              6251 non-null   float64
+     19  off_success_rate          6251 non-null   float64
+     20  off_yards_per_play        6251 non-null   float64
+     21  off_explosive_rate        6251 non-null   float64
+     22  off_stuff_rate            6251 non-null   float64
+     23  off_sack_rate             6251 non-null   float64
+     24  off_third_down_success    6251 non-null   float64
+     25  off_pts_per_opp           6248 non-null   float64
+     26  off_plays_per_game        6251 non-null   float64
+     27  off_giveaways_per_game    6251 non-null   float64
+     28  off_pbp_games             6251 non-null   int64  
+     29  def_epa_per_play          6251 non-null   float64
+     30  def_pass_epa              6251 non-null   float64
+     31  def_rush_epa              6251 non-null   float64
+     32  def_success_rate          6251 non-null   float64
+     33  def_yards_per_play        6251 non-null   float64
+     34  def_explosive_rate        6251 non-null   float64
+     35  def_stuff_rate            6251 non-null   float64
+     36  def_sack_rate             6251 non-null   float64
+     37  def_third_down_success    6251 non-null   float64
+     38  def_pts_per_opp           6243 non-null   float64
+     39  def_plays_per_game        6251 non-null   float64
+     40  def_takeaways_per_game    6251 non-null   float64
+     41  def_pbp_games             6251 non-null   int64  
+     42  net_epa_per_play          6251 non-null   float64
+     43  net_success_rate          6251 non-null   float64
+     44  turnover_margin_per_game  6251 non-null   float64
+     45  off_epa_per_play_pctile   6251 non-null   float64
+     46  off_pass_epa_pctile       6251 non-null   float64
+     47  off_rush_epa_pctile       6251 non-null   float64
+     48  def_epa_per_play_pctile   6251 non-null   float64
+     49  def_pass_epa_pctile       6251 non-null   float64
+     50  def_rush_epa_pctile       6251 non-null   float64
+     51  net_epa_per_play_pctile   6251 non-null   float64
     dtypes: float64(41), int64(10), str(1)
     memory usage: 2.5 MB
 
@@ -206,8 +206,14 @@ conference_data.head()
 
 ### JP Poll Top 12
 
-Write a quick paragraph on the results aka what the playoffs should look
-like
+Georgia and Utah lead the projected field, and Notre Dame moves up to
+No. 3 after Texas’s loss, narrowly edging the Longhorns. Wake Forest
+(12–1) passes Miami (11–2) after a close win, and Indiana secures the
+playoff bid after some mid season doubt. Boise State is the long-run
+favorite for the Group of Six bid, which places them at No. 12 even
+though its jp_score is far below the rest of the field. No, UTSA and New
+Mexico weren’t cheated out of the G6 bid. Both had weaker strength of
+wins, a variable highly valued by the CFP committee.
 
 ``` python
 top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
@@ -215,7 +221,12 @@ top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
 
 ### Most Important Features
 
-Write a quick explination of what the board actually cares about.
+The model relies most on a team’s resume: strength of record is the top
+variable, and losses, wins and win percentage fill out the top four.
+Scoring margin and Elo come next, and efficiency stats like passing EPA
+and success rate play a smaller supporting role. In short, the
+committee’s rankings, as the model learned them, are driven mainly by
+record and schedule.
 
 ``` python
 importance_df = pd.read_csv(pwd / "data" / "output" / "feature_importance.csv")
