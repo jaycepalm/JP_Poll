@@ -10,8 +10,8 @@ played a weaker schedule but beat the toughest opponent it faced. Cover
 up the conference logos and erase last week’s rankings. Who gets your
 vote?
 
-Having no voters, the JP Poll doesnt qualify as a "poll" at all. 
-I trained an XGBoost model on historical College Football Playoff
+The JP Poll has exactly zero voters, in fact its not really a poll at
+all. I trained an XGBoost model on historical College Football Playoff
 (CFP) Selection Committee rankings to learn which résumés the committee
 has rewarded. When it ranks teams for a given week, it sees their
 records, the strength of their wins, and how efficiently they played on
@@ -27,7 +27,7 @@ fair Top 25 look like this week?
 
 ## Methods
 
-I used XGBoost and 53 features to generate a weekly score for each team,
+I used XGBoost and 48 features to generate a weekly score for each team,
 which I call the jp_score. To train the model, I converted historical
 CFP rankings into points. The committee’s No. 1 team received 25 points,
 No. 2 received 24, and so on down to 1 point for No. 25. Unranked teams
@@ -35,7 +35,10 @@ received zero. I grouped teams by poll week so the model learned which
 of two teams the committee ranked higher based on their résumés at that
 point in the season.
 
-I used 200 trees during development to keep training fast while I tested
+All modeling is done in [`main.ipynb`](main.ipynb), which merges the
+weekly team data with CFP rankings, trains the XGBoost model and saves
+the projected top 12 and feature importance scores to `data/output`. I
+used 200 trees during development to keep training fast while I tested
 changes to the code. For the final version, I manually increased that
 setting to 10,000 trees.
 
@@ -57,20 +60,22 @@ scoring margin, recent form, and offensive and defensive efficieKncy,
 such as EPA per play, success rate, explosive plays and points per
 scoring opportunity.
 
-It also includes three measures worth explaining. Elo is our own power
+It also includes two measures worth explaining. Elo is my own power
 rating, which moves up with wins and down with losses, more so for
 upsets and bigger margins (capped at 28). Strength of schedule is the
 average chance the 25th-best team would lose each game a team has
-played, so higher means tougher. Strength of wins is the same measure
-for victories only, showing how hard a team’s wins were to get.
+played, so higher means tougher. For the model, I replaced it with two
+related measures: strength of record adds up the difficulty of every
+game played and subtracts losses, while strength of wins adds up the
+difficulty of only the games won.
 
 ``` python
 import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
-current_dir = Path.cwd()
+pwd = Path.cwd()
 
-weekly = pd.read_csv(current_dir / "data" / "input" / "cfp_team_weekly.csv")
+weekly = pd.read_csv(pwd / "data" / "input" / "cfp_team_weekly.csv")
 weekly.info()
 ```
 
@@ -136,17 +141,14 @@ weekly.info()
 
 ### CFP Rankings data
 
-To get CFP rankings data to train and validate the XGBoost model on, I
-ran free API call from the CollegeFootballData (CFBD) dataset. Since
-there is a unique ranking for every team, week, and year, I merged the
-CFP rankings data onto the weekly data on by that. In validation of the
-data, I created a score system that assigned 0 for any unranked teams.
-Additionally for training, I dropped rows that had no CFP rankings data,
-making the traing periods start at week 10 for 2024 and 2025, and week 9
-for 2026.
+To train and validate the model, I pulled CFP rankings from
+CollegeFootballData (CFBD) using its free API. I merged them onto the
+weekly data by year, week and team, and scored unranked teams as zero. I
+also dropped weeks before the first rankings, so the data starts at week
+10 for 2024 and 2025 and week 9 for 2026.
 
 ``` python
-cfp_rankings = pd.read_csv(current_dir / "data" / "input" / "CFP_rankings.csv")
+cfp_rankings = pd.read_csv(pwd / "data" / "input" / "CFP_rankings.csv")
 cfp_rankings.info()
 ```
 
@@ -173,7 +175,7 @@ till the end of the project to add in conference data to ensure no
 conference bias was reflected through the model.
 
 ``` python
-conference_data = pd.read_csv(current_dir / "data" / "input" / "conferences_2026.csv")
+conference_data = pd.read_csv(pwd / "data" / "input" / "conferences_2026.csv")
 conference_data.head()
 ```
 
@@ -208,7 +210,7 @@ Write a quick paragraph on the results aka what the playoffs should look
 like
 
 ``` python
-top12 = pd.read_csv(current_dir / "data" / "output" / "top12.csv")
+top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
 ```
 
 ### Most Important Features
@@ -216,13 +218,14 @@ top12 = pd.read_csv(current_dir / "data" / "output" / "top12.csv")
 Write a quick explination of what the board actually cares about.
 
 ``` python
-importance_df = pd.read_csv(current_dir / "data" / "output" / "feature_importance.csv")
+importance_df = pd.read_csv(pwd / "data" / "output" / "feature_importance.csv")
 importance_df = importance_df.head(10)
 
 plt.figure(figsize=(9, 6))
 plt.barh(importance_df["feature"], importance_df["importance"])
 plt.title("Top 10 Features by importance - 2026 JP Poll")
 plt.xlabel("Average effect on jp_score")
+plt.savefig(pwd / "images" / "feature_importance.png", dpi=200)
 plt.show()
 ```
 
