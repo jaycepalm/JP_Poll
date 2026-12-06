@@ -1,0 +1,229 @@
+# The JP Poll: The Objective CFP Playoff Picture
+
+
+![](images/playoff_picture.png)
+
+## Introduction
+
+Two teams finish 10–2. One played a powerhouse and lost by 24. The other
+played a weaker schedule but beat the toughest opponent it faced. Cover
+up the conference logos and erase last week’s rankings. Who gets your
+vote?
+
+Having no voters, the JP Poll doesnt qualify as a "poll" at all. 
+I trained an XGBoost model on historical College Football Playoff
+(CFP) Selection Committee rankings to learn which résumés the committee
+has rewarded. When it ranks teams for a given week, it sees their
+records, the strength of their wins, and how efficiently they played on
+both sides of the ball. Conference affiliation and previous CFP rankings
+are excluded from the predictors.
+
+I use a CFP poll held out of training to see where the model and the
+committee agree. The disagreements are the interesting part. A higher JP
+ranking makes a case that a team has earned more credit, even if the
+committee ultimately sees it differently. That’s the question behind the
+project: Given what the committee has rewarded in the past, what would a
+fair Top 25 look like this week?
+
+## Methods
+
+I used XGBoost and 53 features to generate a weekly score for each team,
+which I call the jp_score. To train the model, I converted historical
+CFP rankings into points. The committee’s No. 1 team received 25 points,
+No. 2 received 24, and so on down to 1 point for No. 25. Unranked teams
+received zero. I grouped teams by poll week so the model learned which
+of two teams the committee ranked higher based on their résumés at that
+point in the season.
+
+I used 200 trees during development to keep training fast while I tested
+changes to the code. For the final version, I manually increased that
+setting to 10,000 trees.
+
+For the final forecast, I created a new column which assined a rank to
+each team sorted by their jp_score. To build the projected playoff
+field, I guaranteed one spot to the Group of Six (G6) team with the
+highest jp_score. If that team earned a top-12 ranking, it kept its
+seed. Otherwise, it entered the field at No. 12, with the top 11 teams
+keeping their places.
+
+## Data
+
+### Weekly Team data
+
+This dataset is an aggregation of cfbfastR play-by-play and game data
+from the 2024–2026 regular seasons. Each row is one FBS team in one
+week, summarizing its season through that week. It includes record and
+scoring margin, recent form, and offensive and defensive efficieKncy,
+such as EPA per play, success rate, explosive plays and points per
+scoring opportunity.
+
+It also includes three measures worth explaining. Elo is our own power
+rating, which moves up with wins and down with losses, more so for
+upsets and bigger margins (capped at 28). Strength of schedule is the
+average chance the 25th-best team would lose each game a team has
+played, so higher means tougher. Strength of wins is the same measure
+for victories only, showing how hard a team’s wins were to get.
+
+``` python
+import pandas as pd
+from pathlib import Path
+import matplotlib.pyplot as plt
+current_dir = Path.cwd()
+
+weekly = pd.read_csv(current_dir / "data" / "input" / "cfp_team_weekly.csv")
+weekly.info()
+```
+
+    <class 'pandas.DataFrame'>
+    RangeIndex: 6113 entries, 0 to 6112
+    Data columns (total 52 columns):
+     #   Column                    Non-Null Count  Dtype  
+    ---  ------                    --------------  -----  
+     0   year                      6113 non-null   int64  
+     1   week                      6113 non-null   int64  
+     2   team                      6113 non-null   str    
+     3   games_this_week           6113 non-null   int64  
+     4   games_played              6113 non-null   int64  
+     5   wins                      6113 non-null   int64  
+     6   losses                    6113 non-null   int64  
+     7   win_pct                   6113 non-null   float64
+     8   sos                       6113 non-null   float64
+     9   sos_games                 6113 non-null   int64  
+     10  sos_wins                  5835 non-null   float64
+     11  quality_wins              6113 non-null   int64  
+     12  avg_margin                6113 non-null   float64
+     13  avg_capped_margin         6113 non-null   float64
+     14  last5_win_pct             6113 non-null   float64
+     15  elo                       6113 non-null   float64
+     16  off_epa_per_play          6113 non-null   float64
+     17  off_pass_epa              6113 non-null   float64
+     18  off_rush_epa              6113 non-null   float64
+     19  off_success_rate          6113 non-null   float64
+     20  off_yards_per_play        6113 non-null   float64
+     21  off_explosive_rate        6113 non-null   float64
+     22  off_stuff_rate            6113 non-null   float64
+     23  off_sack_rate             6113 non-null   float64
+     24  off_third_down_success    6113 non-null   float64
+     25  off_pts_per_opp           6110 non-null   float64
+     26  off_plays_per_game        6113 non-null   float64
+     27  off_giveaways_per_game    6113 non-null   float64
+     28  off_pbp_games             6113 non-null   int64  
+     29  def_epa_per_play          6113 non-null   float64
+     30  def_pass_epa              6113 non-null   float64
+     31  def_rush_epa              6113 non-null   float64
+     32  def_success_rate          6113 non-null   float64
+     33  def_yards_per_play        6113 non-null   float64
+     34  def_explosive_rate        6113 non-null   float64
+     35  def_stuff_rate            6113 non-null   float64
+     36  def_sack_rate             6113 non-null   float64
+     37  def_third_down_success    6113 non-null   float64
+     38  def_pts_per_opp           6105 non-null   float64
+     39  def_plays_per_game        6113 non-null   float64
+     40  def_takeaways_per_game    6113 non-null   float64
+     41  def_pbp_games             6113 non-null   int64  
+     42  net_epa_per_play          6113 non-null   float64
+     43  net_success_rate          6113 non-null   float64
+     44  turnover_margin_per_game  6113 non-null   float64
+     45  off_epa_per_play_pctile   6113 non-null   float64
+     46  off_pass_epa_pctile       6113 non-null   float64
+     47  off_rush_epa_pctile       6113 non-null   float64
+     48  def_epa_per_play_pctile   6113 non-null   float64
+     49  def_pass_epa_pctile       6113 non-null   float64
+     50  def_rush_epa_pctile       6113 non-null   float64
+     51  net_epa_per_play_pctile   6113 non-null   float64
+    dtypes: float64(41), int64(10), str(1)
+    memory usage: 2.5 MB
+
+### CFP Rankings data
+
+To get CFP rankings data to train and validate the XGBoost model on, I
+ran free API call from the CollegeFootballData (CFBD) dataset. Since
+there is a unique ranking for every team, week, and year, I merged the
+CFP rankings data onto the weekly data on by that. In validation of the
+data, I created a score system that assigned 0 for any unranked teams.
+Additionally for training, I dropped rows that had no CFP rankings data,
+making the traing periods start at week 10 for 2024 and 2025, and week 9
+for 2026.
+
+``` python
+cfp_rankings = pd.read_csv(current_dir / "data" / "input" / "CFP_rankings.csv")
+cfp_rankings.info()
+```
+
+    <class 'pandas.DataFrame'>
+    RangeIndex: 425 entries, 0 to 424
+    Data columns (total 6 columns):
+     #   Column       Non-Null Count  Dtype
+    ---  ------       --------------  -----
+     0   year         425 non-null    int64
+     1   week         425 non-null    int64
+     2   team         425 non-null    str  
+     3   cfp_rank     425 non-null    int64
+     4   season_type  425 non-null    str  
+     5   api_week     425 non-null    int64
+    dtypes: int64(4), str(2)
+    memory usage: 26.1 KB
+
+### Conference data
+
+I found a small but accurate conference dataset updated to 2026 online.
+The team column matches with the team column of the weekly dataset so I
+performed an inner join on the team column to connect the data. I waited
+till the end of the project to add in conference data to ensure no
+conference bias was reflected through the model.
+
+``` python
+conference_data = pd.read_csv(current_dir / "data" / "input" / "conferences_2026.csv")
+conference_data.head()
+```
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+|     | year | team      | conference    |
+|-----|------|-----------|---------------|
+| 0   | 2026 | Air Force | Mountain West |
+| 1   | 2026 | Akron     | Mid-American  |
+| 2   | 2026 | Alabama   | SEC           |
+| 3   | 2026 | App State | Sun Belt      |
+| 4   | 2026 | Arizona   | Big 12        |
+
+</div>
+
+## Results
+
+### JP Poll Top 12
+
+Write a quick paragraph on the results aka what the playoffs should look
+like
+
+``` python
+top12 = pd.read_csv(current_dir / "data" / "output" / "top12.csv")
+```
+
+### Most Important Features
+
+Write a quick explination of what the board actually cares about.
+
+``` python
+importance_df = pd.read_csv(current_dir / "data" / "output" / "feature_importance.csv")
+importance_df = importance_df.head(10)
+
+plt.figure(figsize=(9, 6))
+plt.barh(importance_df["feature"], importance_df["importance"])
+plt.title("Top 10 Features by importance - 2026 JP Poll")
+plt.xlabel("Average effect on jp_score")
+plt.show()
+```
+
+![](readme_files/figure-commonmark/cell-6-output-1.png)

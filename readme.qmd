@@ -1,0 +1,76 @@
+---
+title: "The JP Poll: The Objective CFP Playoff Picture"
+format: gfm
+---
+![](images/playoff_picture.png)
+
+## Introduction
+Two teams finish 10–2. One played a powerhouse and lost by 24. The other played a weaker schedule but beat the toughest opponent it faced. Cover up the conference logos and erase last week’s rankings. Who gets your vote?
+
+The JP Poll has exactly zero voters, in fact its not really a poll at all. I trained an XGBoost model on historical College Football Playoff (CFP) Selection Committee rankings to learn which résumés the committee has rewarded. When it ranks teams for a given week, it sees their records, the strength of their wins, and how efficiently they played on both sides of the ball. Conference affiliation and previous CFP rankings are excluded from the predictors.
+
+I use a CFP poll held out of training to see where the model and the committee agree. The disagreements are the interesting part. A higher JP ranking makes a case that a team has earned more credit, even if the committee ultimately sees it differently. That’s the question behind the project: Given what the committee has rewarded in the past, what would a fair Top 25 look like this week?
+
+
+
+## Methods
+I used XGBoost and 53 features to generate a weekly score for each team, which I call the jp_score. To train the model, I converted historical CFP rankings into points. The committee’s No. 1 team received 25 points, No. 2 received 24, and so on down to 1 point for No. 25. Unranked teams received zero. I grouped teams by poll week so the model learned which of two teams the committee ranked higher based on their résumés at that point in the season.
+
+I used 200 trees during development to keep training fast while I tested changes to the code. For the final version, I manually increased that setting to 10,000 trees.
+
+For the final forecast, I created a new column which assined a rank to each team sorted by their jp_score. To build the projected playoff field, I guaranteed one spot to the Group of Six (G6) team with the highest jp_score. If that team earned a top-12 ranking, it kept its seed. Otherwise, it entered the field at No. 12, with the top 11 teams keeping their places.
+
+
+
+## Data
+### Weekly Team data
+This dataset is an aggregation of cfbfastR play-by-play and game data from the 2024–2026 regular seasons. Each row is one FBS team in one week, summarizing its season through that week. It includes record and scoring margin, recent form, and offensive and defensive efficieKncy, such as EPA per play, success rate, explosive plays and points per scoring opportunity.
+
+It also includes three measures worth explaining. Elo is our own power rating, which moves up with wins and down with losses, more so for upsets and bigger margins (capped at 28). Strength of schedule is the average chance the 25th-best team would lose each game a team has played, so higher means tougher. Strength of wins is the same measure for victories only, showing how hard a team's wins were to get.
+```{python}
+import pandas as pd
+from pathlib import Path
+import matplotlib.pyplot as plt
+current_dir = Path.cwd()
+
+weekly = pd.read_csv(current_dir / "data" / "input" / "cfp_team_weekly.csv")
+weekly.info()
+```
+
+### CFP Rankings data
+To get CFP rankings data to train and validate the XGBoost model on, I ran free API call from the CollegeFootballData (CFBD) dataset. Since there is a unique ranking for every team, week, and year, I merged the CFP rankings data onto the weekly data on by that. In validation of the data, I created a score system that assigned 0 for any unranked teams. Additionally for training, I dropped rows that had no CFP rankings data, making the traing periods start at week 10 for 2024 and 2025, and week 9 for 2026.
+```{python}
+cfp_rankings = pd.read_csv(current_dir / "data" / "input" / "CFP_rankings.csv")
+cfp_rankings.info()
+```
+
+### Conference data
+I found a small but accurate conference dataset updated to 2026 online. The team column matches with the team column of the weekly dataset so I performed an inner join on the team column to connect the data. I waited till the end of the project to add in conference data to ensure no conference bias was reflected through the model.
+```{python}
+conference_data = pd.read_csv(current_dir / "data" / "input" / "conferences_2026.csv")
+conference_data.head()
+```
+
+
+
+## Results
+### JP Poll Top 12
+Write a quick paragraph on the results aka what the playoffs should look like
+```{python}
+top12 = pd.read_csv(current_dir / "data" / "output" / "top12.csv")
+
+```
+
+### Most Important Features
+Write a quick explination of what the board actually cares about.
+
+```{python}
+importance_df = pd.read_csv(current_dir / "data" / "output" / "feature_importance.csv")
+importance_df = importance_df.head(10)
+
+plt.figure(figsize=(9, 6))
+plt.barh(importance_df["feature"], importance_df["importance"])
+plt.title("Top 10 Features by importance - 2026 JP Poll")
+plt.xlabel("Average effect on jp_score")
+plt.show()
+```

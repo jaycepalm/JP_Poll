@@ -1,0 +1,426 @@
+year,week,team,cfp_rank,season_type,api_week
+2024,10,Oregon,1,regular,11
+2024,10,Ohio State,2,regular,11
+2024,10,Georgia,3,regular,11
+2024,10,Miami,4,regular,11
+2024,10,Texas,5,regular,11
+2024,10,Penn State,6,regular,11
+2024,10,Tennessee,7,regular,11
+2024,10,Indiana,8,regular,11
+2024,10,BYU,9,regular,11
+2024,10,Notre Dame,10,regular,11
+2024,10,Alabama,11,regular,11
+2024,10,Boise State,12,regular,11
+2024,10,SMU,13,regular,11
+2024,10,Texas A&M,14,regular,11
+2024,10,LSU,15,regular,11
+2024,10,Ole Miss,16,regular,11
+2024,10,Iowa State,17,regular,11
+2024,10,Pittsburgh,18,regular,11
+2024,10,Kansas State,19,regular,11
+2024,10,Colorado,20,regular,11
+2024,10,Washington State,21,regular,11
+2024,10,Louisville,22,regular,11
+2024,10,Clemson,23,regular,11
+2024,10,Missouri,24,regular,11
+2024,10,Army,25,regular,11
+2024,11,Oregon,1,regular,12
+2024,11,Ohio State,2,regular,12
+2024,11,Texas,3,regular,12
+2024,11,Penn State,4,regular,12
+2024,11,Indiana,5,regular,12
+2024,11,BYU,6,regular,12
+2024,11,Tennessee,7,regular,12
+2024,11,Notre Dame,8,regular,12
+2024,11,Miami,9,regular,12
+2024,11,Alabama,10,regular,12
+2024,11,Ole Miss,11,regular,12
+2024,11,Georgia,12,regular,12
+2024,11,Boise State,13,regular,12
+2024,11,SMU,14,regular,12
+2024,11,Texas A&M,15,regular,12
+2024,11,Kansas State,16,regular,12
+2024,11,Colorado,17,regular,12
+2024,11,Washington State,18,regular,12
+2024,11,Louisville,19,regular,12
+2024,11,Clemson,20,regular,12
+2024,11,South Carolina,21,regular,12
+2024,11,LSU,22,regular,12
+2024,11,Missouri,23,regular,12
+2024,11,Army,24,regular,12
+2024,11,Tulane,25,regular,12
+2024,12,Oregon,1,regular,13
+2024,12,Ohio State,2,regular,13
+2024,12,Texas,3,regular,13
+2024,12,Penn State,4,regular,13
+2024,12,Indiana,5,regular,13
+2024,12,Notre Dame,6,regular,13
+2024,12,Alabama,7,regular,13
+2024,12,Miami,8,regular,13
+2024,12,Ole Miss,9,regular,13
+2024,12,Georgia,10,regular,13
+2024,12,Tennessee,11,regular,13
+2024,12,Boise State,12,regular,13
+2024,12,SMU,13,regular,13
+2024,12,BYU,14,regular,13
+2024,12,Texas A&M,15,regular,13
+2024,12,Colorado,16,regular,13
+2024,12,Clemson,17,regular,13
+2024,12,South Carolina,18,regular,13
+2024,12,Army,19,regular,13
+2024,12,Tulane,20,regular,13
+2024,12,Arizona State,21,regular,13
+2024,12,Iowa State,22,regular,13
+2024,12,Missouri,23,regular,13
+2024,12,UNLV,24,regular,13
+2024,12,Illinois,25,regular,13
+2024,13,Oregon,1,regular,14
+2024,13,Ohio State,2,regular,14
+2024,13,Texas,3,regular,14
+2024,13,Penn State,4,regular,14
+2024,13,Notre Dame,5,regular,14
+2024,13,Miami,6,regular,14
+2024,13,Georgia,7,regular,14
+2024,13,Tennessee,8,regular,14
+2024,13,SMU,9,regular,14
+2024,13,Indiana,10,regular,14
+2024,13,Boise State,11,regular,14
+2024,13,Clemson,12,regular,14
+2024,13,Alabama,13,regular,14
+2024,13,Ole Miss,14,regular,14
+2024,13,South Carolina,15,regular,14
+2024,13,Arizona State,16,regular,14
+2024,13,Tulane,17,regular,14
+2024,13,Iowa State,18,regular,14
+2024,13,BYU,19,regular,14
+2024,13,Texas A&M,20,regular,14
+2024,13,Missouri,21,regular,14
+2024,13,UNLV,22,regular,14
+2024,13,Illinois,23,regular,14
+2024,13,Kansas State,24,regular,14
+2024,13,Colorado,25,regular,14
+2024,14,Oregon,1,regular,15
+2024,14,Texas,2,regular,15
+2024,14,Penn State,3,regular,15
+2024,14,Notre Dame,4,regular,15
+2024,14,Georgia,5,regular,15
+2024,14,Ohio State,6,regular,15
+2024,14,Tennessee,7,regular,15
+2024,14,SMU,8,regular,15
+2024,14,Indiana,9,regular,15
+2024,14,Boise State,10,regular,15
+2024,14,Alabama,11,regular,15
+2024,14,Miami,12,regular,15
+2024,14,Ole Miss,13,regular,15
+2024,14,South Carolina,14,regular,15
+2024,14,Arizona State,15,regular,15
+2024,14,Iowa State,16,regular,15
+2024,14,Clemson,17,regular,15
+2024,14,BYU,18,regular,15
+2024,14,Missouri,19,regular,15
+2024,14,UNLV,20,regular,15
+2024,14,Illinois,21,regular,15
+2024,14,Syracuse,22,regular,15
+2024,14,Colorado,23,regular,15
+2024,14,Army,24,regular,15
+2024,14,Memphis,25,regular,15
+2024,15,Oregon,1,regular,16
+2024,15,Georgia,2,regular,16
+2024,15,Texas,3,regular,16
+2024,15,Penn State,4,regular,16
+2024,15,Notre Dame,5,regular,16
+2024,15,Ohio State,6,regular,16
+2024,15,Tennessee,7,regular,16
+2024,15,Indiana,8,regular,16
+2024,15,Boise State,9,regular,16
+2024,15,SMU,10,regular,16
+2024,15,Alabama,11,regular,16
+2024,15,Arizona State,12,regular,16
+2024,15,Miami,13,regular,16
+2024,15,Ole Miss,14,regular,16
+2024,15,South Carolina,15,regular,16
+2024,15,Clemson,16,regular,16
+2024,15,BYU,17,regular,16
+2024,15,Iowa State,18,regular,16
+2024,15,Missouri,19,regular,16
+2024,15,Illinois,20,regular,16
+2024,15,Syracuse,21,regular,16
+2024,15,Army,22,regular,16
+2024,15,Colorado,23,regular,16
+2024,15,UNLV,24,regular,16
+2024,15,Memphis,25,regular,16
+2025,10,Ohio State,1,regular,11
+2025,10,Indiana,2,regular,11
+2025,10,Texas A&M,3,regular,11
+2025,10,Alabama,4,regular,11
+2025,10,Georgia,5,regular,11
+2025,10,Ole Miss,6,regular,11
+2025,10,BYU,7,regular,11
+2025,10,Texas Tech,8,regular,11
+2025,10,Oregon,9,regular,11
+2025,10,Notre Dame,10,regular,11
+2025,10,Texas,11,regular,11
+2025,10,Oklahoma,12,regular,11
+2025,10,Utah,13,regular,11
+2025,10,Virginia,14,regular,11
+2025,10,Louisville,15,regular,11
+2025,10,Vanderbilt,16,regular,11
+2025,10,Georgia Tech,17,regular,11
+2025,10,Miami,18,regular,11
+2025,10,USC,19,regular,11
+2025,10,Iowa,20,regular,11
+2025,10,Michigan,21,regular,11
+2025,10,Missouri,22,regular,11
+2025,10,Washington,23,regular,11
+2025,10,Pittsburgh,24,regular,11
+2025,10,Tennessee,25,regular,11
+2025,11,Ohio State,1,regular,12
+2025,11,Indiana,2,regular,12
+2025,11,Texas A&M,3,regular,12
+2025,11,Alabama,4,regular,12
+2025,11,Georgia,5,regular,12
+2025,11,Texas Tech,6,regular,12
+2025,11,Ole Miss,7,regular,12
+2025,11,Oregon,8,regular,12
+2025,11,Notre Dame,9,regular,12
+2025,11,Texas,10,regular,12
+2025,11,Oklahoma,11,regular,12
+2025,11,BYU,12,regular,12
+2025,11,Utah,13,regular,12
+2025,11,Vanderbilt,14,regular,12
+2025,11,Miami,15,regular,12
+2025,11,Georgia Tech,16,regular,12
+2025,11,USC,17,regular,12
+2025,11,Michigan,18,regular,12
+2025,11,Virginia,19,regular,12
+2025,11,Louisville,20,regular,12
+2025,11,Iowa,21,regular,12
+2025,11,Pittsburgh,22,regular,12
+2025,11,Tennessee,23,regular,12
+2025,11,South Florida,24,regular,12
+2025,11,Cincinnati,25,regular,12
+2025,12,Ohio State,1,regular,13
+2025,12,Indiana,2,regular,13
+2025,12,Texas A&M,3,regular,13
+2025,12,Georgia,4,regular,13
+2025,12,Texas Tech,5,regular,13
+2025,12,Ole Miss,6,regular,13
+2025,12,Oregon,7,regular,13
+2025,12,Oklahoma,8,regular,13
+2025,12,Notre Dame,9,regular,13
+2025,12,Alabama,10,regular,13
+2025,12,BYU,11,regular,13
+2025,12,Utah,12,regular,13
+2025,12,Miami,13,regular,13
+2025,12,Vanderbilt,14,regular,13
+2025,12,USC,15,regular,13
+2025,12,Georgia Tech,16,regular,13
+2025,12,Texas,17,regular,13
+2025,12,Michigan,18,regular,13
+2025,12,Virginia,19,regular,13
+2025,12,Tennessee,20,regular,13
+2025,12,Illinois,21,regular,13
+2025,12,Missouri,22,regular,13
+2025,12,Houston,23,regular,13
+2025,12,Tulane,24,regular,13
+2025,12,Arizona State,25,regular,13
+2025,13,Ohio State,1,regular,14
+2025,13,Indiana,2,regular,14
+2025,13,Texas A&M,3,regular,14
+2025,13,Georgia,4,regular,14
+2025,13,Texas Tech,5,regular,14
+2025,13,Oregon,6,regular,14
+2025,13,Ole Miss,7,regular,14
+2025,13,Oklahoma,8,regular,14
+2025,13,Notre Dame,9,regular,14
+2025,13,Alabama,10,regular,14
+2025,13,BYU,11,regular,14
+2025,13,Miami,12,regular,14
+2025,13,Utah,13,regular,14
+2025,13,Vanderbilt,14,regular,14
+2025,13,Michigan,15,regular,14
+2025,13,Texas,16,regular,14
+2025,13,USC,17,regular,14
+2025,13,Virginia,18,regular,14
+2025,13,Tennessee,19,regular,14
+2025,13,Arizona State,20,regular,14
+2025,13,SMU,21,regular,14
+2025,13,Pittsburgh,22,regular,14
+2025,13,Georgia Tech,23,regular,14
+2025,13,Tulane,24,regular,14
+2025,13,Arizona,25,regular,14
+2025,14,Ohio State,1,regular,15
+2025,14,Indiana,2,regular,15
+2025,14,Georgia,3,regular,15
+2025,14,Texas Tech,4,regular,15
+2025,14,Oregon,5,regular,15
+2025,14,Ole Miss,6,regular,15
+2025,14,Texas A&M,7,regular,15
+2025,14,Oklahoma,8,regular,15
+2025,14,Alabama,9,regular,15
+2025,14,Notre Dame,10,regular,15
+2025,14,BYU,11,regular,15
+2025,14,Miami,12,regular,15
+2025,14,Texas,13,regular,15
+2025,14,Vanderbilt,14,regular,15
+2025,14,Utah,15,regular,15
+2025,14,USC,16,regular,15
+2025,14,Virginia,17,regular,15
+2025,14,Arizona,18,regular,15
+2025,14,Michigan,19,regular,15
+2025,14,Tulane,20,regular,15
+2025,14,Houston,21,regular,15
+2025,14,Georgia Tech,22,regular,15
+2025,14,Iowa,23,regular,15
+2025,14,North Texas,24,regular,15
+2025,14,James Madison,25,regular,15
+2025,15,Indiana,1,regular,16
+2025,15,Ohio State,2,regular,16
+2025,15,Georgia,3,regular,16
+2025,15,Texas Tech,4,regular,16
+2025,15,Oregon,5,regular,16
+2025,15,Ole Miss,6,regular,16
+2025,15,Texas A&M,7,regular,16
+2025,15,Oklahoma,8,regular,16
+2025,15,Alabama,9,regular,16
+2025,15,Miami,10,regular,16
+2025,15,Notre Dame,11,regular,16
+2025,15,BYU,12,regular,16
+2025,15,Texas,13,regular,16
+2025,15,Vanderbilt,14,regular,16
+2025,15,Utah,15,regular,16
+2025,15,USC,16,regular,16
+2025,15,Arizona,17,regular,16
+2025,15,Michigan,18,regular,16
+2025,15,Virginia,19,regular,16
+2025,15,Tulane,20,regular,16
+2025,15,Houston,21,regular,16
+2025,15,Georgia Tech,22,regular,16
+2025,15,Iowa,23,regular,16
+2025,15,James Madison,24,regular,16
+2025,15,North Texas,25,regular,16
+2026,9,Miami,1,regular,10
+2026,9,Georgia,2,regular,10
+2026,9,Utah,3,regular,10
+2026,9,Indiana,4,regular,10
+2026,9,Alabama,5,regular,10
+2026,9,Kentucky,6,regular,10
+2026,9,Texas,7,regular,10
+2026,9,UCLA,8,regular,10
+2026,9,BYU,9,regular,10
+2026,9,Ole Miss,10,regular,10
+2026,9,Notre Dame,11,regular,10
+2026,9,Ohio State,12,regular,10
+2026,9,Tennessee,13,regular,10
+2026,9,LSU,14,regular,10
+2026,9,Texas Tech,15,regular,10
+2026,9,Wake Forest,16,regular,10
+2026,9,Houston,17,regular,10
+2026,9,Missouri,18,regular,10
+2026,9,Iowa,19,regular,10
+2026,9,USC,20,regular,10
+2026,9,South Carolina,21,regular,10
+2026,9,Arizona,22,regular,10
+2026,9,Oregon,23,regular,10
+2026,9,Florida,24,regular,10
+2026,9,Boise State,25,regular,10
+2026,10,Georgia,1,regular,11
+2026,10,Utah,2,regular,11
+2026,10,Alabama,3,regular,11
+2026,10,UCLA,4,regular,11
+2026,10,Notre Dame,5,regular,11
+2026,10,Texas,6,regular,11
+2026,10,Miami,7,regular,11
+2026,10,Tennessee,8,regular,11
+2026,10,Indiana,9,regular,11
+2026,10,BYU,10,regular,11
+2026,10,Kentucky,11,regular,11
+2026,10,Texas Tech,12,regular,11
+2026,10,Wake Forest,13,regular,11
+2026,10,Houston,14,regular,11
+2026,10,Iowa,15,regular,11
+2026,10,Oregon,16,regular,11
+2026,10,South Carolina,17,regular,11
+2026,10,USC,18,regular,11
+2026,10,Ole Miss,19,regular,11
+2026,10,Ohio State,20,regular,11
+2026,10,LSU,21,regular,11
+2026,10,Missouri,22,regular,11
+2026,10,Arizona,23,regular,11
+2026,10,Boise State,24,regular,11
+2026,10,Oklahoma State,25,regular,11
+2026,11,Georgia,1,regular,12
+2026,11,Utah,2,regular,12
+2026,11,Alabama,3,regular,12
+2026,11,UCLA,4,regular,12
+2026,11,Texas,5,regular,12
+2026,11,Notre Dame,6,regular,12
+2026,11,Miami,7,regular,12
+2026,11,Indiana,8,regular,12
+2026,11,Tennessee,9,regular,12
+2026,11,BYU,10,regular,12
+2026,11,Wake Forest,11,regular,12
+2026,11,Texas Tech,12,regular,12
+2026,11,Oregon,13,regular,12
+2026,11,Ohio State,14,regular,12
+2026,11,Iowa,15,regular,12
+2026,11,Kentucky,16,regular,12
+2026,11,Boise State,17,regular,12
+2026,11,USC,18,regular,12
+2026,11,Arizona,19,regular,12
+2026,11,Houston,20,regular,12
+2026,11,South Carolina,21,regular,12
+2026,11,Oklahoma,22,regular,12
+2026,11,Louisville,23,regular,12
+2026,11,Florida,24,regular,12
+2026,11,Ole Miss,25,regular,12
+2026,12,Georgia,1,regular,13
+2026,12,Utah,2,regular,13
+2026,12,Texas,3,regular,13
+2026,12,Notre Dame,4,regular,13
+2026,12,Tennessee,5,regular,13
+2026,12,Alabama,6,regular,13
+2026,12,Miami,7,regular,13
+2026,12,Wake Forest,8,regular,13
+2026,12,UCLA,9,regular,13
+2026,12,BYU,10,regular,13
+2026,12,Texas Tech,11,regular,13
+2026,12,Oregon,12,regular,13
+2026,12,Iowa,13,regular,13
+2026,12,Indiana,14,regular,13
+2026,12,USC,15,regular,13
+2026,12,Arizona,16,regular,13
+2026,12,Oklahoma,17,regular,13
+2026,12,Houston,18,regular,13
+2026,12,Louisville,19,regular,13
+2026,12,Florida,20,regular,13
+2026,12,Ohio State,21,regular,13
+2026,12,Ole Miss,22,regular,13
+2026,12,Missouri,23,regular,13
+2026,12,Washington,24,regular,13
+2026,12,Nebraska,25,regular,13
+2026,13,Georgia,1,regular,14
+2026,13,Utah,2,regular,14
+2026,13,Texas,3,regular,14
+2026,13,Notre Dame,4,regular,14
+2026,13,Tennessee,5,regular,14
+2026,13,Miami,6,regular,14
+2026,13,Wake Forest,7,regular,14
+2026,13,BYU,8,regular,14
+2026,13,Texas Tech,9,regular,14
+2026,13,Iowa,10,regular,14
+2026,13,Indiana,11,regular,14
+2026,13,USC,12,regular,14
+2026,13,Alabama,13,regular,14
+2026,13,UCLA,14,regular,14
+2026,13,Oklahoma,15,regular,14
+2026,13,Arizona,16,regular,14
+2026,13,Oregon,17,regular,14
+2026,13,Houston,18,regular,14
+2026,13,Florida,19,regular,14
+2026,13,Ohio State,20,regular,14
+2026,13,Ole Miss,21,regular,14
+2026,13,Washington,22,regular,14
+2026,13,Auburn,23,regular,14
+2026,13,Kentucky,24,regular,14
+2026,13,Wisconsin,25,regular,14
