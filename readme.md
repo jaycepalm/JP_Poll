@@ -207,17 +207,52 @@ conference_data.head()
 ### JP Poll Top 12
 
 Georgia and Utah lead the projected field, and Notre Dame moves up to
-No. 3 after Texas’s loss, narrowly edging the Longhorns. Wake Forest
-(12–1) passes Miami (11–2) after a close win, and Indiana secures the
-playoff bid after some mid season doubt. Boise State is the long-run
-favorite for the Group of Six bid, which places them at No. 12 even
-though its jp_score is far below the rest of the field. No, UTSA and New
-Mexico weren’t cheated out of the G6 bid. Both had weaker strength of
-wins, a variable highly valued by the CFP committee.
+No. 3 after Texas’s loss, edging the Longhorns by less than a tenth of a
+jp_score point. The model isn’t simply counting wins: three-loss Texas
+holds No. 4, ahead of 12–1 Wake Forest, suggesting it values who a team
+played and beat, not just its record. Wake Forest still passes Miami
+(11–2) after a close win, which is consistent with the committe
+historically emphasising head-to-head games. Indiana secures a playoff
+spot after some midseason doubt. Boise State is the long-run favorite
+for the Group of Six bid, which puts it at No. 12 by rule rather than by
+score. No, UTSA and New Mexico weren’t cheated out of the G6 bid. Both
+had weaker strength of wins, a variable highly valued by the CFP
+committee.
 
 ``` python
 top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
+top12
 ```
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+|  | team | predicted_rank | cfp_rank | jp_score | wins | losses | year | conference |
+|----|----|----|----|----|----|----|----|----|
+| 0 | Georgia | 1.0 | NaN | 24.513256 | 12 | 1 | 2026 | SEC |
+| 1 | Utah | 2.0 | NaN | 22.840425 | 13 | 0 | 2026 | Big 12 |
+| 2 | Notre Dame | 3.0 | NaN | 16.719640 | 11 | 1 | 2026 | FBS Independents |
+| 3 | Texas | 4.0 | NaN | 16.651316 | 10 | 3 | 2026 | SEC |
+| 4 | Tennessee | 5.0 | NaN | 14.612869 | 10 | 2 | 2026 | SEC |
+| 5 | Wake Forest | 6.0 | NaN | 12.349674 | 12 | 1 | 2026 | ACC |
+| 6 | Miami | 7.0 | NaN | 11.853677 | 11 | 2 | 2026 | ACC |
+| 7 | BYU | 8.0 | NaN | 10.234527 | 10 | 2 | 2026 | Big 12 |
+| 8 | Texas Tech | 9.0 | NaN | 7.504094 | 11 | 2 | 2026 | Big 12 |
+| 9 | Iowa | 10.0 | NaN | 7.481928 | 10 | 2 | 2026 | Big Ten |
+| 10 | Indiana | 11.0 | NaN | 6.010769 | 10 | 2 | 2026 | Big Ten |
+| 11 | Boise State | 12.0 | NaN | -11.043202 | 11 | 2 | 2026 | Pac-12 |
+
+</div>
 
 ### Most Important Features
 

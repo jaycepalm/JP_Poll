@@ -55,10 +55,10 @@ conference_data.head()
 
 ## Results
 ### JP Poll Top 12
-Georgia and Utah lead the projected field, and Notre Dame moves up to No. 3 after Texas's loss, narrowly edging the Longhorns. Wake Forest (12–1) passes Miami (11–2) after a close win, and Indiana secures the playoff bid after some mid season doubt. Boise State is the long-run favorite for the Group of Six bid, which places them at No. 12 even though its jp_score is far below the rest of the field. No, UTSA and New Mexico weren't cheated out of the G6 bid. Both had weaker strength of wins, a variable highly valued by the CFP committee.
+Georgia and Utah lead the projected field, and Notre Dame moves up to No. 3 after Texas's loss, edging the Longhorns by less than a tenth of a jp_score point. The model isn't simply counting wins: three-loss Texas holds No. 4, ahead of 12–1 Wake Forest, suggesting it values who a team played and beat, not just its record. Wake Forest still passes Miami (11–2) after a close win, which is consistent with the committe historically emphasising head-to-head games. Indiana secures a playoff spot after some midseason doubt. Boise State is the long-run favorite for the Group of Six bid, which puts it at No. 12 by rule rather than by score. No, UTSA and New Mexico weren’t cheated out of the G6 bid. Both had weaker strength of wins, a variable highly valued by the CFP committee.
 ```{python}
 top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
-
+top12
 ```
 
 ### Most Important Features
