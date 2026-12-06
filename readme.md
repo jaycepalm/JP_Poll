@@ -5,10 +5,11 @@
 
 ## Introduction
 
-Two teams finish 10–2. One played a powerhouse and lost by 24. The other
-played a weaker schedule but beat the toughest opponent it faced. Cover
-up the conference logos and erase last week’s rankings. Who gets your
-vote?
+Last week, Texas was ranked No. 3 and Notre Dame No. 4. Then Texas lost,
+and Notre Dame’s record didn’t change. Does Notre Dame move up to No. 3,
+or does Texas hold its spot? The playoff picture is full of close calls
+like this one. The JP Poll answers with a model instead of a vote, so no
+single voter’s bias decides the outcome.
 
 The JP Poll has exactly zero voters, in fact its not really a poll at
 all. I trained an XGBoost model on historical College Football Playoff
@@ -207,17 +208,14 @@ conference_data.head()
 ### JP Poll Top 12
 
 Georgia and Utah lead the projected field, and Notre Dame moves up to
-No. 3 after Texas’s loss, edging the Longhorns by less than a tenth of a
-jp_score point. The model isn’t simply counting wins: three-loss Texas
-holds No. 4, ahead of 12–1 Wake Forest, suggesting it values who a team
-played and beat, not just its record. Wake Forest still passes Miami
-(11–2) after a close win, which is consistent with the committe
-historically emphasising head-to-head games. Indiana secures a playoff
-spot after some midseason doubt. Boise State is the long-run favorite
-for the Group of Six bid, which puts it at No. 12 by rule rather than by
-score. No, UTSA and New Mexico weren’t cheated out of the G6 bid. Both
-had weaker strength of wins, a variable highly valued by the CFP
-committee.
+No. 3 after Texas’s loss, narrowly edging the Longhorns. The model isn’t
+simply counting wins: three-loss Texas holds No. 4, ahead of 12–1 Wake
+Forest, suggesting it values who a team played and beat, not just its
+record. Indiana jumps to No. 6 with another win after some midseason
+doubt, and Wake Forest (12–1) stays ahead of Miami (11–2). UTSA takes
+the Group of Six spot at No. 12 by rule rather than by score, since its
+jp_score sits far below the rest of the field. Boise State and New
+Mexico weren’t shortchanged; UTSA simply scored higher.
 
 ``` python
 top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
@@ -239,18 +237,18 @@ top12
 
 |  | team | predicted_rank | cfp_rank | jp_score | wins | losses | year | conference |
 |----|----|----|----|----|----|----|----|----|
-| 0 | Georgia | 1.0 | NaN | 24.513256 | 12 | 1 | 2026 | SEC |
-| 1 | Utah | 2.0 | NaN | 22.840425 | 13 | 0 | 2026 | Big 12 |
-| 2 | Notre Dame | 3.0 | NaN | 16.719640 | 11 | 1 | 2026 | FBS Independents |
-| 3 | Texas | 4.0 | NaN | 16.651316 | 10 | 3 | 2026 | SEC |
-| 4 | Tennessee | 5.0 | NaN | 14.612869 | 10 | 2 | 2026 | SEC |
-| 5 | Wake Forest | 6.0 | NaN | 12.349674 | 12 | 1 | 2026 | ACC |
-| 6 | Miami | 7.0 | NaN | 11.853677 | 11 | 2 | 2026 | ACC |
-| 7 | BYU | 8.0 | NaN | 10.234527 | 10 | 2 | 2026 | Big 12 |
-| 8 | Texas Tech | 9.0 | NaN | 7.504094 | 11 | 2 | 2026 | Big 12 |
-| 9 | Iowa | 10.0 | NaN | 7.481928 | 10 | 2 | 2026 | Big Ten |
-| 10 | Indiana | 11.0 | NaN | 6.010769 | 10 | 2 | 2026 | Big Ten |
-| 11 | Boise State | 12.0 | NaN | -11.043202 | 11 | 2 | 2026 | Pac-12 |
+| 0 | Georgia | 1.0 | NaN | 35.043250 | 12 | 1 | 2026 | SEC |
+| 1 | Utah | 2.0 | NaN | 33.292744 | 13 | 0 | 2026 | Big 12 |
+| 2 | Notre Dame | 3.0 | NaN | 26.141470 | 11 | 1 | 2026 | FBS Independents |
+| 3 | Texas | 4.0 | NaN | 25.318588 | 10 | 3 | 2026 | SEC |
+| 4 | Tennessee | 5.0 | NaN | 22.260580 | 10 | 2 | 2026 | SEC |
+| 5 | Indiana | 6.0 | NaN | 21.233238 | 11 | 2 | 2026 | Big Ten |
+| 6 | Wake Forest | 7.0 | NaN | 19.350777 | 12 | 1 | 2026 | ACC |
+| 7 | Miami | 8.0 | NaN | 17.402853 | 11 | 2 | 2026 | ACC |
+| 8 | Iowa | 9.0 | NaN | 16.762663 | 10 | 2 | 2026 | Big Ten |
+| 9 | BYU | 10.0 | NaN | 16.478392 | 10 | 2 | 2026 | Big 12 |
+| 10 | Texas Tech | 11.0 | NaN | 13.428021 | 11 | 2 | 2026 | Big 12 |
+| 11 | UTSA | 12.0 | NaN | -14.412489 | 11 | 2 | 2026 | American Athletic |
 
 </div>
 

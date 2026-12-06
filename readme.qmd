@@ -5,7 +5,11 @@ format: gfm
 ![](images/playoff_picture.png)
 
 ## Introduction
-Two teams finish 10–2. One played a powerhouse and lost by 24. The other played a weaker schedule but beat the toughest opponent it faced. Cover up the conference logos and erase last week’s rankings. Who gets your vote?
+Last week, Texas was ranked No. 3 and Notre Dame No. 4. Then Texas
+lost, and Notre Dame's record didn't change. Does Notre Dame move up to
+No. 3, or does Texas hold its spot? The playoff picture is full of close
+calls like this one. The JP Poll answers with a model instead of a vote,
+so no single voter's bias decides the outcome.
 
 The JP Poll has exactly zero voters, in fact its not really a poll at all. I trained an XGBoost model on historical College Football Playoff (CFP) Selection Committee rankings to learn which résumés the committee has rewarded. When it ranks teams for a given week, it sees their records, the strength of their wins, and how efficiently they played on both sides of the ball. Conference affiliation and previous CFP rankings are excluded from the predictors.
 
@@ -55,7 +59,15 @@ conference_data.head()
 
 ## Results
 ### JP Poll Top 12
-Georgia and Utah lead the projected field, and Notre Dame moves up to No. 3 after Texas's loss, edging the Longhorns by less than a tenth of a jp_score point. The model isn't simply counting wins: three-loss Texas holds No. 4, ahead of 12–1 Wake Forest, suggesting it values who a team played and beat, not just its record. Wake Forest still passes Miami (11–2) after a close win, which is consistent with the committe historically emphasising head-to-head games. Indiana secures a playoff spot after some midseason doubt. Boise State is the long-run favorite for the Group of Six bid, which puts it at No. 12 by rule rather than by score. No, UTSA and New Mexico weren’t cheated out of the G6 bid. Both had weaker strength of wins, a variable highly valued by the CFP committee.
+Georgia and Utah lead the projected field, and Notre Dame moves up to
+No. 3 after Texas's loss, narrowly edging the Longhorns. The model isn't
+simply counting wins: three-loss Texas holds No. 4, ahead of 12–1 Wake
+Forest, suggesting it values who a team played and beat, not just its
+record. Indiana jumps to No. 6 with another win after some midseason
+doubt, and Wake Forest (12–1) stays ahead of Miami (11–2). UTSA takes
+the Group of Six spot at No. 12 by rule rather than by score, since its
+jp_score sits far below the rest of the field. Boise State and New
+Mexico weren't shortchanged; UTSA simply scored higher.
 ```{python}
 top12 = pd.read_csv(pwd / "data" / "output" / "top12.csv")
 top12
